@@ -1,33 +1,37 @@
 ---
 name: handoff
 description: >-
-  高密度无损会话交接技能：支持在 500K 自动熔断前手动生成 16 KB 上限的五段式进度快照（HANDOFF.md），或在新会话中快速恢复任务账本、接口契约与精确断点，实现低 Token 消耗、零返工的跨窗口无缝衔接。
+  多轨道高密度无损会话交接技能：支持在同项目下并行维护多条独立任务轨道（.handoff/<任务名>.md），单线多轮 500K 换窗原地滚动更新且恒定 ≤ 16 KB，多线并行物理隔离互不覆盖，新会话精准认领零返工续接。
 ---
 
-# High-Density Lossless Session Handoff Skill
+# Multi-Track High-Density Lossless Session Handoff Skill
 
-Use this skill when checkpointing a long-running task (early manual handoff or 500K cutoff) or resuming seamlessly in a fresh conversation without losing precision or bloating the new context window.
+Use this skill when checkpointing a long-running task (early manual handoff or 500K automatic cutoff) or resuming seamlessly in a fresh conversation — supporting both **single-task multi-window relays (N × 500K)** and **multiple concurrent tasks inside the same project directory**.
 
 ## Core Compression Principle: Keep State, Drop Trace, Link Artifacts
-- **Hard size cap**: `<= 16 KB` (roughly 3K to 4K tokens — under 0.4% of a 1M context window).
+- **Hard size cap**: `<= 16 KB` per track file (roughly 3K to 4K tokens — under 0.4% of a 1M context window).
 - **Never paste**: full source files, raw command logs, stack traces, or chronological narration of tool calls.
 - **Always preserve**: verified completed task ledger (what is DONE and does not need re-reading), locked architectural decisions & interface contracts (and WHY), ruled-out dead ends, exact file+line breakpoint, and lazy-load pointers.
-- **Multi-window rolling compaction**: when handing off across 2, 3, or more windows, collapse earlier fully verified phases into single-line milestones (`[Done · Gen 1] ... -> verified artifact path + key contract`) so `HANDOFF.md` stays constant-size regardless of how many windows the task spans.
+- **Rolling compaction across N windows**: when continuing the same track across Gen 1 → Gen 2 → Gen 3 → ..., overwrite the **same** `.handoff/<track>.md` file in place and collapse earlier fully verified generations into single-line milestones (`[Done · Gen 1] ... -> verified artifact path + key contract`). Previous versions are automatically backed up by the Hook to OS temp `history/`.
 
-## Target File Location
-- **With active workspace**: `<workspaceRoot>\HANDOFF.md`
-- **Without active workspace**: `~/Desktop/HANDOFF.md` (user desktop `HANDOFF.md`)
-*(Previous versions are automatically backed up by the Hook to `%TEMP%\context_handoff_guard_state\history\` before overwrite.)*
+## Multi-Track File Routing (Zero Clobbering)
+- **With active workspace**: `<workspaceRoot>\.handoff\<track-slug>.md`
+  - Example: `.handoff/ptp-clock-refactor.md`, `.handoff/ge800-pinout-review.md`
+- **Without active workspace**: `~/Desktop/.handoff/<track-slug>.md`
+- **Naming rules**:
+  - If this session **resumed from an existing track**, ALWAYS overwrite that **exact same track file** (the Hook locks your session to it).
+  - If this session is a **brand-new direction**, pick a short, distinctive slug (`<topic-name>.md`) and NEVER overwrite another session's `PENDING_RESUME` track file (the Hook enforces an anti-clobber lock).
 
-## Mode A: Writing a Rolling State Snapshot
+## Mode A: Writing a Rolling Track Snapshot
 
-Overwrite `HANDOFF.md` using the schema below:
+Write `.handoff/<track-slug>.md` using the schema below:
 
 ```markdown
 # Session Handoff Snapshot
 - **Status**: PENDING_RESUME
-- **Source Session**: `<first 8 chars of conversation ID, or manual>`
-- **Handoff Generation**: `Gen 1` (increment when continuing a prior handoff)
+- **Track**: `<short human-readable track name, e.g. GE800-512M-Migration>`
+- **Source Session**: `<first 12 chars of session ID, or manual>`
+- **Handoff Generation**: `Gen 1` (increment when rolling an existing track)
 - **Trigger Context**: `<used tokens / 500,000, or manual checkpoint>`
 - **Timestamp**: `<YYYY-MM-DD HH:MM:SS>`
 - **Workspace**: `<workspace root path or None>`
@@ -58,9 +62,9 @@ Overwrite `HANDOFF.md` using the schema below:
 - `[file](file:///path#L10-L45)`：`<只在执行队列第 X 步时读取，用途一句话>`
 ```
 
-## Mode B: Resuming Without Context Bloat
+## Mode B: Resuming the Right Track Without Context Bloat
 
-1. Read `HANDOFF.md` completely (it is guaranteed compact).
-2. Trust all `[Done]` ledger entries as verified ground truth; do **not** bulk-read finished modules unless a new defect points back to them.
-3. Update `Status: PENDING_RESUME` to `Status: RESUMED` via `edit_file`.
-4. Lazy-load only the specific line ranges listed in Section 5 needed for Step 1 of Section 4, then execute.
+1. If multiple `PENDING_RESUME` tracks exist under `.handoff/`, match the user's message to the intended track (or ask the user which track to resume if ambiguous — NEVER modify unrelated tracks).
+2. Read ONLY the chosen track file completely.
+3. Update its `Status: PENDING_RESUME` to `Status: RESUMED` immediately — this triggers automatic session-to-track binding in the Hook so your next 500K cutoff rolls cleanly into the same file.
+4. Trust all `[Done]` ledger entries as verified ground truth; lazy-load only the specific line ranges listed in Section 5 needed for Step 1 of Section 4, then execute.

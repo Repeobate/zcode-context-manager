@@ -1,13 +1,13 @@
 {
   "name": "context-handoff-guard",
   "displayName": "Zcode模型上下文管理器",
-  "version": "1.2.3",
+  "version": "1.3.0",
   "author": "严银海",
   "logo": "assets/icon.png",
-  "description": "面向超长研发与深度分析任务的上下文水位治理插件：实时精准监测 Token 占用，425K 干净边界预警、500K 硬熔断并生成 16 KB 上限的高密度 HANDOFF.md，新会话自动识别实现零返工无缝续接。",
+  "description": "面向超长研发与深度分析任务的上下文水位治理与多轨道无损交接插件：实时精准监测 Token 占用，425K 干净边界预警、500K 硬熔断并生成 16 KB 上限的 .handoff/<任务轨道>.md，支持单线无限接力与同项目多任务并行隔离。",
   "suggestedPrompts": [
-    "按照交接规范把当前进度无损写入 HANDOFF.md，准备换新会话",
-    "检查当前工作区是否存在待续接的 HANDOFF.md 并接棒继续",
-    "查看当前上下文管理器的阈值配置与运行机制"
+    "按 handoff 技能将当前任务进度无损落盘到 .handoff/ 专属轨道文件，准备换新窗口",
+    "检查当前项目 .handoff/ 中待续接的任务轨道并精准接棒继续",
+    "查看当前上下文管理器的多轨道配置与运行机制"
   ]
 }
