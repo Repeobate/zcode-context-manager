@@ -4,7 +4,7 @@
     {
       "name": "context-handoff-guard",
       "source": "./context-handoff-guard",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "author": {
         "name": "严银海"
       },

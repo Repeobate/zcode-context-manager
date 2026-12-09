@@ -1,6 +1,6 @@
 {
   "name": "context-handoff-guard",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Zcode Model Context Manager provides real-time token-level context governance for long-running engineering and research sessions. It monitors exact prompt and cache-read token usage from local session logs in milliseconds, guides clean-boundary wrap-up at 425K tokens, enforces a hard cutoff at 500K tokens to generate a high-density, bounded-size (<= 16 KB) 5-section HANDOFF.md snapshot, and automatically detects pending handoffs in new sessions for zero-rework resumption.",
   "description_i18n": {
     "en": "Zcode Model Context Manager provides real-time token-level context governance for long-running engineering and research sessions. It monitors exact prompt and cache-read token usage from local session logs in milliseconds, guides clean-boundary wrap-up at 425K tokens, enforces a hard cutoff at 500K tokens to generate a high-density, bounded-size (<= 16 KB) 5-section HANDOFF.md snapshot, and automatically detects pending handoffs in new sessions for zero-rework resumption.",

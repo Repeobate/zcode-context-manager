@@ -4,11 +4,8 @@
       {
         "hooks": [
           {
-            "type": "process",
-            "command": "python",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/scripts/context_guard.py"
-            ],
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/context_guard.mjs\"",
             "timeoutMs": 5000
           }
         ]
@@ -18,11 +15,8 @@
       {
         "hooks": [
           {
-            "type": "process",
-            "command": "python",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/scripts/context_guard.py"
-            ],
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/context_guard.mjs\"",
             "timeoutMs": 5000
           }
         ]
@@ -32,11 +26,8 @@
       {
         "hooks": [
           {
-            "type": "process",
-            "command": "python",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/scripts/context_guard.py"
-            ],
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/context_guard.mjs\"",
             "timeoutMs": 5000
           }
         ]
@@ -46,11 +37,8 @@
       {
         "hooks": [
           {
-            "type": "process",
-            "command": "python",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/scripts/context_guard.py"
-            ],
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/context_guard.mjs\"",
             "timeoutMs": 5000
           }
         ]
