@@ -1,0 +1,43 @@
+{
+  "name": "zcode-context-manager",
+  "plugins": [
+    {
+      "name": "context-handoff-guard",
+      "source": "./context-handoff-guard",
+      "version": "1.2.1",
+      "author": {
+        "name": "严银海"
+      },
+      "displayName": "Zcode模型上下文管理器",
+      "displayName_i18n": {
+        "en": "Zcode Model Context Manager",
+        "zh-CN": "Zcode模型上下文管理器"
+      },
+      "description": "Zcode Model Context Manager provides real-time token-level context governance for long-running engineering and research sessions. It monitors exact prompt and cache-read token usage from local session logs in milliseconds, guides clean-boundary wrap-up at 425K tokens, enforces a hard cutoff at 500K tokens to generate a high-density, bounded-size (<= 16 KB) 5-section HANDOFF.md snapshot, and automatically detects pending handoffs in new sessions for zero-rework resumption.",
+      "description_i18n": {
+        "en": "Zcode Model Context Manager provides real-time token-level context governance for long-running engineering and research sessions. It monitors exact prompt and cache-read token usage from local session logs in milliseconds, guides clean-boundary wrap-up at 425K tokens, enforces a hard cutoff at 500K tokens to generate a high-density, bounded-size (<= 16 KB) 5-section HANDOFF.md snapshot, and automatically detects pending handoffs in new sessions for zero-rework resumption.",
+        "zh-CN": "Zcode模型上下文管理器是一款面向超长研发与深度分析任务的智能上下文水位治理插件。基于本地实时日志毫秒级监测真实 Token 占用（含缓存命中口径），在 425K 预警线引导模型于干净验收边界提前收口，在 500K 红线自动熔断业务工具，强制生成严格控制在 16 KB 以内（占 1M 窗口不足 0.4%）的高密度五段式交接快照 HANDOFF.md，并在新会话启动时自动发现断点、实现零返工无缝续接。内置路径白名单、体积防膨胀门禁、五章节完整度校验与历史快照自动归档机制，在显著降低长会话 Token 成本的同时，彻底杜绝上下文腐化与换窗质量衰减。"
+      },
+      "icon": "https://raw.githubusercontent.com/Repeobate/zcode-context-manager/main/context-handoff-guard/assets/icon.png",
+      "category": "productivity",
+      "keywords": [
+        "context",
+        "token",
+        "handoff",
+        "memory",
+        "hooks",
+        "500k"
+      ],
+      "examplePrompts": [
+        "Checkpoint current task progress to HANDOFF.md using the handoff skill",
+        "Check if there is a pending HANDOFF.md in this workspace and resume seamlessly"
+      ],
+      "examplePrompts_i18n": {
+        "zh-CN": [
+          "按 handoff 技能将当前任务进度无损落盘到 HANDOFF.md，准备换新窗口",
+          "检查当前项目是否存在待续接的 HANDOFF.md 并从精确断点继续"
+        ]
+      }
+    }
+  ]
+}

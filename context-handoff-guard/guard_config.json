@@ -1,0 +1,10 @@
+{
+  "warn_limit": 425000,
+  "hard_limit": 500000,
+  "handoff_filename": "HANDOFF.md",
+  "fallback_desktop_dir": "",
+  "min_handoff_bytes": 300,
+  "max_handoff_bytes": 16384,
+  "archive_previous_handoff": true,
+  "debug_log": false
+}
