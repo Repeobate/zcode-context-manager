@@ -122,7 +122,17 @@ def debug_log(cfg: Dict[str, Any], message: str) -> None:
 
 
 def detect_protocol(payload: Dict[str, Any]) -> str:
-    if any(k in payload for k in ("hookEventName", "toolCall", "transcriptPath", "conversationId")):
+    # 1. Explicit ZCode / Claude Code runtime environment markers win immediately
+    if any(
+        os.environ.get(k)
+        for k in ("ZCODE_PLUGIN_ROOT", "ZCODE_PROJECT_DIR", "CLAUDE_PLUGIN_ROOT", "CLAUDE_SESSION_ID")
+    ):
+        return "zcode"
+    # 2. ZCode / Claude Code snake_case payload markers
+    if any(k in payload for k in ("hook_event_name", "session_id", "tool_name", "tool_input", "transcript_path")):
+        return "zcode"
+    # 3. Antigravity-exclusive camelCase payload markers (never rely on hookEventName alone)
+    if any(k in payload for k in ("conversationId", "workspacePaths", "artifactDirectoryPath", "toolCall", "transcriptPath")):
         return "antigravity"
     return "zcode"
 
@@ -959,6 +969,15 @@ def agy_stop(payload: Dict[str, Any], cfg: Dict[str, Any], used: int) -> Dict[st
 
 
 def main() -> None:
+    # Force UTF-8 stdio on Windows so Chinese paths/prompts never fail under GBK cp936
+    try:
+        if hasattr(sys.stdin, "reconfigure"):
+            sys.stdin.reconfigure(encoding="utf-8", errors="replace")
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
     cfg = load_config()
     raw = ""
     protocol = "zcode"
@@ -987,7 +1006,7 @@ def main() -> None:
             else:
                 emit({})
         else:
-            event = str(payload.get("hook_event_name") or "")
+            event = str(payload.get("hook_event_name") or payload.get("hookEventName") or "")
             used = get_zcode_context_tokens(payload, cfg) if event != "SessionStart" else 0
             debug_log(cfg, f"[ZCODE] Event={event} used={used}")
             if event == "SessionStart":
